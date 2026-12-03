@@ -112,7 +112,7 @@ window.LUMA_PROYECTOS = [
     titulo: { es: "El Bosque Country Club", en: "El Bosque Country Club" },
     cliente: { es: "El Bosque Country Club · León", en: "El Bosque Country Club · León" },
     texto: {
-      es: "Recorrido cinematográfico del campo: fairways, lagos y luz natural.",
+      es: "Recorrido por el campo: fairways, lagos y luz natural.",
       en: "A cinematic walk through the course: fairways, lakes and natural light."
     },
     poster: "el-bosque-country-club.jpg", vertical: false, destacado: true,
