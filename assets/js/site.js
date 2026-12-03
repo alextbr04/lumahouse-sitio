@@ -194,11 +194,30 @@
       : "";
     var tag = p.bloqueado ? "div" : "a";
     var href = p.bloqueado ? "" : ' href="' + linkBase + "#" + p.id + '"';
-    return '<' + tag + ' class="card reveal' + (p.bloqueado ? " card--locked" : "") + '" id="' + p.id + '" data-id="' + p.id + '"' + href +
-      ' style="transition-delay:' + ((i % 3) * 90) + 'ms">' +
+    return '<' + tag + ' class="card reveal' + (i % 3 ? " rv-d" + ((i % 3) * 90) : "") + (p.bloqueado ? " card--locked" : "") + '" id="' + p.id + '" data-id="' + p.id + '"' + href +
+      '>' +
       '<div class="card__media">' + media + badge + '<i class="card__tally"></i>' + (p.bloqueado ? "" : '<span class="card__play" aria-hidden="true"></span>') + '</div>' +
       '<div class="card__info"><div><h3>' + esc(L(p.titulo)) + '</h3><p class="card__meta">' + esc(L(p.cliente)) + '</p></div></div>' +
       '</' + tag + '>';
+  }
+
+  // Fondo desenfocado de los posters verticales: una regla por poster en una hoja construida (sin style= en el HTML ni en el DOM)
+  var hojaFondos = null;
+  function fondos(scope) {
+    var els = scope.querySelectorAll("[data-bg]"), reglas = [];
+    els.forEach(function (el, n) {
+      var url = el.getAttribute("data-bg").replace(/["\\\n]/g, encodeURIComponent);
+      el.setAttribute("data-bgi", n);
+      reglas.push('.slide__media[data-bgi="' + n + '"]{--bg:url("' + url + '")}');
+    });
+    if (window.CSSStyleSheet && "adoptedStyleSheets" in document) {
+      try {
+        if (!hojaFondos) { hojaFondos = new CSSStyleSheet(); document.adoptedStyleSheets = document.adoptedStyleSheets.concat(hojaFondos); }
+        hojaFondos.replaceSync(reglas.join("\n"));
+        return;
+      } catch (e) {}
+    }
+    els.forEach(function (el, n) { el.style.setProperty("--bg", reglas[n].replace(/^[^{]*\{--bg:|\}$/g, "")); });
   }
 
   function pad2(n) { return (n < 10 ? "0" : "") + n; }
@@ -211,7 +230,7 @@
     var tag = p.bloqueado ? "div" : "a";
     var href = p.bloqueado ? "" : ' href="#' + p.id + '"';
     return '<' + tag + ' class="slide' + (p.bloqueado ? " slide--locked" : "") + (p.vertical && !p.laterales ? " slide--vertical" : "") + '" id="' + p.id + '" data-id="' + p.id + '"' + href + '>' +
-      '<div class="slide__media' + (p.vertical && p.poster ? ' is-vertical" style="--bg:url(\'' + esc(new URL(/^https?:\/\//.test(p.poster) ? p.poster : asset("posters/" + p.poster), location.href).href) + '\')"' : '"') + '>' + media +
+      '<div class="slide__media' + (p.vertical && p.poster ? ' is-vertical" data-bg="' + esc(new URL(/^https?:\/\//.test(p.poster) ? p.poster : asset("posters/" + p.poster), location.href).href) + '"' : '"') + '>' + media +
       (p.bloqueado ? '<span class="card__badge">' + esc(t("card.soon")) + '</span>' : '<span class="slide__play" aria-hidden="true"></span>') + '</div>' +
       '<div class="slide__info"><span class="mono slide__num">' + pad2(i + 1) + '</span><div><h3>' + esc(L(p.titulo)) + '</h3><p class="slide__meta">' + esc(L(p.cliente)) + '</p></div></div>' +
       '</' + tag + '>';
@@ -233,6 +252,7 @@
         var set = REEL.map(slideHTML).join("");
         var copia = set.replace(/ id="[^"]*"/g, ' data-copia="1" aria-hidden="true" tabindex="-1"');
         grid.innerHTML = copia + set + copia;
+        fondos(grid);
         grid.dataset.n = REEL.length;
         reelHome();
         reelCount();
@@ -275,7 +295,7 @@
     if (!track || track.children.length < 3) return;
     var b = track.style.scrollBehavior; track.style.scrollBehavior = "auto";
     track.scrollLeft = setWidth();
-    track.style.scrollBehavior = b;
+    track.style.scrollBehavior = b; if (!track.getAttribute("style")) track.removeAttribute("style");
   }
   // si te sales de la copia del centro, te regresa a la misma pieza en el centro (no se nota)
   function reelWrap() {
@@ -285,7 +305,7 @@
       var b = track.style.scrollBehavior; track.style.scrollBehavior = "auto";
       var snap = track.style.scrollSnapType; track.style.scrollSnapType = "none";
       track.scrollLeft = x < w * 0.5 ? x + w : x - w;
-      track.style.scrollSnapType = snap; track.style.scrollBehavior = b;
+      track.style.scrollSnapType = snap; track.style.scrollBehavior = b; if (!track.getAttribute("style")) track.removeAttribute("style"); if (!track.getAttribute("style")) track.removeAttribute("style");
     }
   }
   function reelIndex() {
@@ -321,7 +341,7 @@
       var k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
       track.scrollLeft = from + d * e;
       if (k < 1) requestAnimationFrame(paso);
-      else { track.style.scrollSnapType = ""; track.style.scrollBehavior = ""; animando = false; reelWrap(); reelCount(); }
+      else { track.style.scrollSnapType = ""; track.style.scrollBehavior = ""; if (!track.getAttribute("style")) track.removeAttribute("style"); animando = false; reelWrap(); reelCount(); }
     }
     requestAnimationFrame(paso);
   }
@@ -335,7 +355,7 @@
       if (!track.children.length) return;
       var i = reelIndex() % reelN(), b = track.style.scrollBehavior; track.style.scrollBehavior = "auto";
       track.scrollLeft = track.children[reelN() + i].offsetLeft - track.children[0].offsetLeft;
-      track.style.scrollBehavior = b;
+      track.style.scrollBehavior = b; if (!track.getAttribute("style")) track.removeAttribute("style");
     });
     document.querySelector("[data-reel-prev]").addEventListener("click", function () { reelGo(-1); });
     document.querySelector("[data-reel-next]").addEventListener("click", function () { reelGo(1); });
