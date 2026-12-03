@@ -58,6 +58,12 @@
       "contact.eyebrow": "Contacto", "contact.title": "Cuéntanos qué quieres comunicar.",
       "contact.sub": "Diseñamos la pieza, la producimos con nuestro propio equipo y la entregamos lista para tus canales.",
       "contact.wa": "WhatsApp", "contact.mail": "Correo",
+      "form.name": "Nombre", "form.biz": "Negocio", "form.mail": "Correo", "form.what": "¿Qué quieres grabar?",
+      "form.send": "Enviar", "form.or": "O escríbenos directo",
+      "form.note": "Te respondemos a tu correo. Al enviar aceptas nuestro <a href=\"/aviso-de-privacidad/\">aviso de privacidad</a>.",
+      "form.sending": "Enviando…", "form.ok": "Listo. Recibimos tu mensaje y te escribimos a tu correo.",
+      "form.check": "Revisa los campos: nombre, negocio, un correo válido y qué quieres grabar.",
+      "form.fail": "No se pudo enviar. Escríbenos a contacto@lumahouse.com.mx o por WhatsApp.",
       "footer.line": "Luma House · Casa productora · México",
       "legal.rfc": "RFC", "legal.dom": "Domicilio fiscal", "legal.privacy": "Aviso de privacidad"
     },
@@ -102,6 +108,12 @@
       "contact.eyebrow": "Contact", "contact.title": "Tell us what you want to say.",
       "contact.sub": "We design the piece, shoot it with a cinematic eye and deliver it ready for your channels.",
       "contact.wa": "WhatsApp", "contact.mail": "Email",
+      "form.name": "Name", "form.biz": "Business", "form.mail": "Email", "form.what": "What would you like to film?",
+      "form.send": "Send", "form.or": "Or reach us directly",
+      "form.note": "We’ll reply to your email. By sending, you agree to our <a href=\"/aviso-de-privacidad/\">privacy notice</a>.",
+      "form.sending": "Sending…", "form.ok": "Done. We got your message and will write back to your email.",
+      "form.check": "Please check the fields: name, business, a valid email and what you’d like to film.",
+      "form.fail": "It didn’t go through. Write to us at contacto@lumahouse.com.mx or on WhatsApp.",
       "footer.line": "Luma House · Production house · Mexico",
       "legal.rfc": "Tax ID (RFC)", "legal.dom": "Registered address", "legal.privacy": "Privacy notice"
     }
@@ -491,6 +503,39 @@
       if (e.key === "ArrowLeft") step(-1);
     });
   }
+
+  /* ---------------- formulario de contacto (llega a contacto@ vía lh-formulario.pages.dev) ---------------- */
+  (function () {
+    var f = document.getElementById("cform");
+    if (!f || !window.fetch) return;
+    var t0 = Date.now(), status = f.querySelector(".cform__status"), btn = f.querySelector(".cform__send"), busy = false;
+    var MAIL = /^[^\s@<>()",;:]+@[^\s@<>()",;:]+\.[a-z]{2,}$/i;
+    function say(key, kind) { status.textContent = t(key); status.className = "cform__status" + (kind ? " is-" + kind : ""); }
+    f.addEventListener("input", function (e) { if (e.target.classList) e.target.classList.remove("is-bad"); });
+    f.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (busy) return;
+      var d = { nombre: f.nombre.value.trim(), negocio: f.negocio.value.trim(), correo: f.correo.value.trim(),
+                mensaje: f.mensaje.value.trim(), sitio_web: f.sitio_web.value, idioma: lang, t: Date.now() - t0 };
+      var bad = [];
+      if (d.nombre.length < 2) bad.push(f.nombre);
+      if (!d.negocio) bad.push(f.negocio);
+      if (!MAIL.test(d.correo)) bad.push(f.correo);
+      if (d.mensaje.length < 3) bad.push(f.mensaje);
+      bad.forEach(function (el) { el.classList.add("is-bad"); });
+      if (bad.length) { say("form.check", "error"); bad[0].focus(); return; }
+      busy = true; btn.disabled = true; say("form.sending");
+      fetch(f.action, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(d) })
+        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok && j.ok, err: j.error }; }); })
+        .then(function (r) {
+          if (r.ok) { f.reset(); f.classList.add("is-sent"); say("form.ok", "ok"); }
+          else if (r.err === "campos") say("form.check", "error");
+          else say("form.fail", "error");
+        })
+        .catch(function () { say("form.fail", "error"); })
+        .then(function () { busy = false; btn.disabled = false; });
+    });
+  })();
 
   /* ---------------- arranque ---------------- */
   applyLang(readLang());

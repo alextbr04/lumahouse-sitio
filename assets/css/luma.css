@@ -616,3 +616,29 @@ html[lang="en"] .pieza__promo{display:none}
 .reveal.rv-d270{transition-delay:270ms}
 .lead.contact__sub{color:var(--bone-soft); margin-top:22px}
 .player__info h3.player__title{margin-top:10px}
+
+/* ---------- Formulario de contacto (3 dic 2026) ---------- */
+.cform{margin-top:clamp(48px, 6vw, 80px)}
+.cform__grid{display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:28px 32px}
+.cform__field{display:flex; flex-direction:column; gap:10px}
+.cform__field--wide{grid-column:1 / -1}
+.cform__field .mono{color:var(--ink-soft)}
+.cform input,.cform textarea{font:inherit; font-size:18px; line-height:1.5; color:var(--ink); background:transparent; border:0; border-bottom:1px solid var(--rule-light); border-radius:0; padding:10px 0 12px; width:100%; transition:border-color .25s; -webkit-appearance:none; appearance:none}
+.cform textarea{resize:vertical; min-height:96px}
+.cform input:focus,.cform textarea:focus{outline:none; border-bottom-color:var(--ink)}
+.cform input:focus-visible,.cform textarea:focus-visible{outline:none; border-bottom-color:var(--brass); box-shadow:0 1px 0 var(--brass)}
+.cform .is-bad{border-bottom-color:var(--brass); box-shadow:0 1px 0 var(--brass)}
+.cform__trap{position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden}
+.cform__foot{display:flex; align-items:center; gap:28px; margin-top:36px; flex-wrap:wrap}
+.cform__send{cursor:pointer; background:transparent}
+.cform__send:disabled{opacity:.5; cursor:wait}
+.cform__note{font-size:14px; color:var(--ink-soft); max-width:440px; margin:0}
+.cform__note a{color:var(--ink); text-decoration:underline; text-underline-offset:3px}
+.cform__status{min-height:1.6em; margin-top:20px; font-size:15px; color:var(--ink-soft)}
+.cform__status.is-ok{color:var(--fairway)}
+.cform__status.is-ok::before{content:''; display:inline-block; width:7px; height:7px; border-radius:50%; background:var(--brass); margin-right:10px; vertical-align:middle}
+.cform__status.is-error{color:var(--ink)}
+.cform__or{margin-top:clamp(48px, 6vw, 72px); color:var(--ink-soft)}
+.cform__or + .contact__rows{margin-top:20px}
+@media (max-width:860px){.cform__grid{grid-template-columns:1fr 1fr}.cform__field:nth-child(3){grid-column:1 / -1}}
+@media (max-width:620px){.cform__grid{grid-template-columns:1fr; gap:24px}.cform__foot{flex-direction:column; align-items:flex-start; gap:18px}.cform__send{width:100%; justify-content:center}}

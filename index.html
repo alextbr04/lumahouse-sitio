@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..500;1,9..144,300..500&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/luma.css?v=20261202a">
+<link rel="stylesheet" href="assets/css/luma.css?v=20261203a">
 </head>
 <body data-page="inicio">
 
@@ -157,6 +157,21 @@
       <p class="eyebrow reveal" data-n="05" data-i18n="contact.eyebrow">Contacto</p>
       <h2 class="reveal" data-i18n="contact.title">Cuéntanos qué quieres comunicar.</h2>
       <p class="lead reveal contact__sub" data-i18n="contact.sub"></p>
+      <form class="cform reveal" id="cform" action="https://lh-formulario.pages.dev/api/contacto" method="post" novalidate>
+        <div class="cform__grid">
+          <label class="cform__field"><span class="mono" data-i18n="form.name">Nombre</span><input type="text" name="nombre" autocomplete="name" maxlength="100" required></label>
+          <label class="cform__field"><span class="mono" data-i18n="form.biz">Negocio</span><input type="text" name="negocio" autocomplete="organization" maxlength="120" required></label>
+          <label class="cform__field"><span class="mono" data-i18n="form.mail">Correo</span><input type="email" name="correo" autocomplete="email" inputmode="email" maxlength="160" required></label>
+          <label class="cform__field cform__field--wide"><span class="mono" data-i18n="form.what">¿Qué quieres grabar?</span><textarea name="mensaje" rows="3" maxlength="1500" required></textarea></label>
+        </div>
+        <div class="cform__trap" aria-hidden="true"><label>Sitio web <input type="text" name="sitio_web" tabindex="-1" autocomplete="off"></label></div>
+        <div class="cform__foot">
+          <button type="submit" class="btn btn--dark cform__send"><span data-i18n="form.send">Enviar</span> →</button>
+          <p class="cform__note" data-i18n="form.note">Te respondemos a tu correo. Al enviar aceptas nuestro <a href="aviso-de-privacidad/">aviso de privacidad</a>.</p>
+        </div>
+        <p class="cform__status" role="status" aria-live="polite"></p>
+      </form>
+      <p class="mono cform__or reveal" data-i18n="form.or">O escríbenos directo</p>
       <div class="contact__rows">
         <a class="contact__row reveal" href="https://wa.me/524424222658" target="_blank" rel="noopener">
           <span class="mono" data-i18n="contact.wa">WhatsApp</span><strong>+52 442 422 2658</strong><span class="arrow">→</span>
@@ -250,6 +265,6 @@
 
 <script src="assets/js/proyectos.js?v=20261202a"></script>
 <script src="assets/js/videos.js?v=f6ac92e31c"></script>
-<script src="assets/js/site.js?v=20261202b"></script>
+<script src="assets/js/site.js?v=20261203a"></script>
 </body>
 </html>
