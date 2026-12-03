@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..500;1,9..144,300..500&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/luma.css?v=20261121f">
+<link rel="stylesheet" href="assets/css/luma.css?v=20261202a">
 </head>
 <body data-page="inicio">
 
@@ -86,9 +86,9 @@
       </div>
       <div class="services">
         <div class="service reveal"><p class="mono">01</p><h3 data-i18n="s1.t"></h3><p data-i18n="s1.p"></p></div>
-        <div class="service reveal" style="transition-delay:90ms"><p class="mono">02</p><h3 data-i18n="s2.t"></h3><p data-i18n="s2.p"></p></div>
-        <div class="service reveal" style="transition-delay:180ms"><p class="mono">03</p><h3 data-i18n="s3.t"></h3><p data-i18n="s3.p"></p></div>
-        <div class="service reveal" style="transition-delay:270ms"><p class="mono">04</p><h3 data-i18n="s4.t"></h3><p data-i18n="s4.p"></p></div>
+        <div class="service reveal rv-d90"><p class="mono">02</p><h3 data-i18n="s2.t"></h3><p data-i18n="s2.p"></p></div>
+        <div class="service reveal rv-d180"><p class="mono">03</p><h3 data-i18n="s3.t"></h3><p data-i18n="s3.p"></p></div>
+        <div class="service reveal rv-d270"><p class="mono">04</p><h3 data-i18n="s4.t"></h3><p data-i18n="s4.p"></p></div>
       </div>
     </div>
   </section>
@@ -130,7 +130,7 @@
           </ul>
           <a class="btn btn--dark" data-wa="p1.wa" href="https://wa.me/524424222658" target="_blank" rel="noopener"><span data-i18n="plans.cta">Lo quiero</span> →</a>
         </article>
-        <article class="plan plan--premium reveal" style="transition-delay:90ms">
+        <article class="plan plan--premium reveal rv-d90">
           <p class="mono plan__name" data-i18n="p2.name">Premium</p>
           <p class="plan__price" data-i18n="p2.price">$36,000 <span>MXN + IVA</span></p>
           <p class="mono plan__per" data-i18n="plans.per">al mes · contrato de 6 meses</p>
@@ -156,7 +156,7 @@
     <div class="wrap">
       <p class="eyebrow reveal" data-n="05" data-i18n="contact.eyebrow">Contacto</p>
       <h2 class="reveal" data-i18n="contact.title">Cuéntanos qué quieres comunicar.</h2>
-      <p class="lead reveal" style="color:var(--bone-soft); margin-top:22px" data-i18n="contact.sub"></p>
+      <p class="lead reveal contact__sub" data-i18n="contact.sub"></p>
       <div class="contact__rows">
         <a class="contact__row reveal" href="https://wa.me/524424222658" target="_blank" rel="noopener">
           <span class="mono" data-i18n="contact.wa">WhatsApp</span><strong>+52 442 422 2658</strong><span class="arrow">→</span>
@@ -224,7 +224,7 @@
     <div class="player__info">
       <div>
         <p class="eyebrow" data-p-client></p>
-        <h3 data-p-title style="margin-top:10px"></h3>
+        <h3 class="player__title" data-p-title></h3>
         <p data-p-text></p>
       </div>
       <div class="player__nav">

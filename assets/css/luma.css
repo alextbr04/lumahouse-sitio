@@ -609,3 +609,10 @@ html[lang="en"] .pieza__promo{display:none}
 /* Móvil: la unidad («MXN + IVA» / «USD + VAT») no se parte; si no cabe, baja completa (21 nov 2026) */
 .plan__price span,.pieza__price span{white-space:nowrap}
 @media (max-width:480px){.plan__price span{display:inline-block; margin-left:0; margin-top:10px}}
+
+/* Sin estilos en línea en index.html (2 dic 2026, revisión de calidad): mismos valores que tenían los atributos style */
+.reveal.rv-d90{transition-delay:90ms}
+.reveal.rv-d180{transition-delay:180ms}
+.reveal.rv-d270{transition-delay:270ms}
+.lead.contact__sub{color:var(--bone-soft); margin-top:22px}
+.player__info h3.player__title{margin-top:10px}
