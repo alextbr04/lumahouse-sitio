@@ -47,6 +47,10 @@ window.LUMA_VIDEOS = {
       "tipo": "wistia",
       "vertical": false
     },
+    "el-bosque-country-club": {
+      "id": "22wuxpyj3k",
+      "tipo": "wistia"
+    },
     "hacienda-cantalagua": {
       "id": "i5z2mjho6h",
       "poster": "https://embed-ssl.wistia.com/deliveries/d7edf8697acf626b1fa2efd2c6d23432e8b4701c.jpg?image_crop_resized=1600x900",
