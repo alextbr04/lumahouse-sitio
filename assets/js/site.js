@@ -11,7 +11,7 @@
      Si cambian los montos, edita sólo este objeto; luego pon las mismas cifras en el texto de
      respaldo de index.html (data-i18n="p1.price", "p2.price", "p3.price") y sube el ?v= del JS. */
   var PRECIOS = {
-    es: { pieza_lista: "$24,000", pieza_promo: "$10,000", esencial: "$22,000", premium: "$36,000", moneda: "MXN + IVA" },
+    es: { pieza: "$24,000", esencial: "$22,000", premium: "$36,000", moneda: "MXN + IVA" },
     en: { pieza: "$1,500", esencial: "$1,800", premium: "$2,500", moneda: "USD + VAT" }
   };
 
@@ -36,12 +36,12 @@
       "plans.eyebrow": "Paquetes", "plans.h": "Empieza por tu pieza de marca", "plans.title": "Contenido cada mes",
       "plans.sub": "Producción continua para tus redes, con el mismo cuidado en cada toma.",
       "plans.per": "al mes · contrato de 6 meses", "plans.cur": "USD + IVA", "plans.videos": "videos", "plans.carousels": "carruseles", "plans.carousel": "carrusel",
-      "p1.price": PRECIOS.es.esencial + " <span>" + PRECIOS.es.moneda + "</span>", "p2.price": PRECIOS.es.premium + " <span>" + PRECIOS.es.moneda + "</span>", "p3.price": "<small class=\"pieza__was\">" + PRECIOS.es.pieza_lista + " " + PRECIOS.es.moneda + "</small>" + PRECIOS.es.pieza_promo + " <span>" + PRECIOS.es.moneda + "</span>", "plans.cta": "Lo quiero",
+      "p1.price": PRECIOS.es.esencial + " <span>" + PRECIOS.es.moneda + "</span>", "p2.price": PRECIOS.es.premium + " <span>" + PRECIOS.es.moneda + "</span>", "p3.price": PRECIOS.es.pieza + " <span>" + PRECIOS.es.moneda + "</span>", "plans.cta": "Lo quiero",
       "p1.name": "Esencial", "p2.name": "Premium", "nav.plans": "Paquetes",
       "p3.name": "Pieza de marca", "p3.per": "paquete para arrancar · pago único",
-      "p3.text": "Una producción completa: el video que representa a tu marca, más 2 reels por cada grabación.", "p3.promo": "Promoción de fin de año · contrata y paga antes del 31 de diciembre de 2026 · el rodaje puede ser después", "p3.pago": "Pago del 100 % por anticipado, antes de grabar",
+      "p3.text": "Una producción completa: el video que representa a tu marca, más 2 reels por cada grabación.", "p3.pago": "Pago del 100 % por anticipado, antes de grabar",
       "p3.video": "video de marca de 60 a 90 segundos", "p3.reels": "reels por grabación",
-      "p3.wa": "Hola, me interesa la Pieza de marca de Luma House (un video de marca de 60 a 90 segundos y 2 reels por grabación) con la promoción de fin de año.",
+      "p3.wa": "Hola, me interesa la Pieza de marca de Luma House (un video de marca de 60 a 90 segundos y 2 reels por grabación).",
       "p1.wa": "Hola, me interesa el paquete Esencial de Luma House (6 videos y 1 carrusel al mes).",
       "p2.wa": "Hola, me interesa el paquete Premium de Luma House (12 videos y 2 carruseles al mes).",
       "custom.eyebrow": "Por proyecto", "custom.title": "¿Un proyecto en específico?",
