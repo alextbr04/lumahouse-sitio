@@ -128,7 +128,7 @@
     if (AJ[p.id]) Object.keys(AJ[p.id]).forEach(function (k) { p[k] = AJ[p.id][k]; });
     var v = GEN && GEN.videos ? GEN.videos[p.id] : null;
     if (v) {
-      p.video = { tipo: v.tipo, id: v.id };
+      p.video = { tipo: v.tipo, id: v.id, src: v.src };
       if (!p.poster && v.poster) p.poster = v.poster;
       if (typeof v.vertical === "boolean") p.vertical = v.vertical;
     }
@@ -380,15 +380,30 @@
   var playing = null;
   function inlineSrc(p) {
     var v = p.video || {};
-    if (v.tipo === "wistia" && v.id) return "https://fast.wistia.net/embed/iframe/" + encodeURIComponent(v.id) + "?autoPlay=true&playerColor=B08D57&doNotTrack=true&fullscreenButton=true&playbar=true&settingsControl=false&qualityControl=false";
     if (v.tipo === "vimeo" && v.id) return "https://player.vimeo.com/video/" + encodeURIComponent(v.id) + "?autoplay=1&title=0&byline=0&portrait=0&badge=0&vimeo_logo=0&dnt=1";
     if (v.tipo === "youtube" && v.id) return "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(v.id) + "?autoplay=1&rel=0&modestbranding=1&playsinline=1";
     return "";
   }
+  /* video propio en trozos (HLS): Safari lo lee solo; los demás con hls.js */
+  var hlsVivos = [];
+  function montaHls(cont) {
+    var el = cont.querySelector("video[data-hls]");
+    if (!el) return;
+    var src = el.getAttribute("data-hls");
+    var apple = /Apple/.test(navigator.vendor) && el.canPlayType("application/vnd.apple.mpegurl");
+    if (!apple && window.Hls && window.Hls.isSupported()) {
+      var h = new window.Hls({ capLevelToPlayerSize: false, abrEwmaDefaultEstimate: 8000000 });
+      h.loadSource(src); h.attachMedia(el); hlsVivos.push({ h: h, el: el });
+    } else el.src = src;
+    var pr = el.play(); if (pr && pr.catch) pr.catch(function () {});
+  }
+  function sueltaHls(cont) {
+    hlsVivos = hlsVivos.filter(function (x) { if (cont.contains(x.el)) { x.h.destroy(); return false; } return true; });
+  }
   function stopInline() {
     if (!playing) return;
     var box = playing.querySelector(".slide__video");
-    if (box) box.remove();
+    if (box) { sueltaHls(box); box.remove(); }
     playing.classList.remove("is-playing");
     playing = null;
   }
@@ -396,14 +411,17 @@
     var p = CATALOGO.find(function (x) { return x.id === slide.dataset.id; });
     if (!p) return;
     var src = inlineSrc(p);
-    if (!src && !(p.video && p.video.tipo === "mp4" && p.video.src)) { openById(p.id, true); return; }
+    var hls = p.video && p.video.tipo === "hls" && p.video.src;
+    if (!src && !hls && !(p.video && p.video.tipo === "mp4" && p.video.src)) { openById(p.id, true); return; }
     stopInline();
     var box = document.createElement("div");
     box.className = "slide__video" + (p.vertical ? " is-vertical" : "");
     box.innerHTML = src
       ? '<iframe src="' + esc(src) + '" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="' + esc(L(p.titulo)) + '"></iframe>'
+      : hls ? '<video data-hls="' + esc(asset(p.video.src)) + '" controls autoplay playsinline></video>'
       : '<video src="' + esc(asset("video/" + p.video.src)) + '" controls autoplay playsinline></video>';
     slide.querySelector(".slide__media").appendChild(box);
+    montaHls(box);
     slide.classList.add("is-playing");
     playing = slide;
     // si la diapositiva no está centrada, la trae a la vista
@@ -425,15 +443,6 @@
     new MutationObserver(observeAll).observe(track, { childList: true });
     observeAll();
   }
-  // calienta la conexión con Wistia al acercarse a una pieza, para que arranque al instante
-  var warmed = false;
-  function warm() {
-    if (warmed) return; warmed = true;
-    ["https://fast.wistia.net", "https://embed-ssl.wistia.com", "https://fast.wistia.com"].forEach(function (h) {
-      var l = document.createElement("link"); l.rel = "preconnect"; l.href = h; l.crossOrigin = ""; document.head.appendChild(l);
-    });
-  }
-  if (track) { track.addEventListener("pointerenter", warm, { once: true }); track.addEventListener("touchstart", warm, { once: true, passive: true }); }
 
   /* ---------------- reproductor ---------------- */
   var player = document.getElementById("player");
@@ -447,7 +456,7 @@
     var v = p.video || {};
     if (v.tipo === "vimeo" && v.id) return '<iframe src="https://player.vimeo.com/video/' + encodeURIComponent(v.id) + '?autoplay=1&title=0&byline=0&portrait=0&badge=0&vimeo_logo=0&dnt=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="' + esc(L(p.titulo)) + '"></iframe>';
     if (v.tipo === "youtube" && v.id) return '<iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(v.id) + '?autoplay=1&rel=0&modestbranding=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="' + esc(L(p.titulo)) + '"></iframe>';
-    if (v.tipo === "wistia" && v.id) return '<iframe src="https://fast.wistia.net/embed/iframe/' + encodeURIComponent(v.id) + '?autoPlay=true&playerColor=B08D57&doNotTrack=true" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="' + esc(L(p.titulo)) + '"></iframe>';
+    if (v.tipo === "hls" && v.src) return '<video data-hls="' + esc(asset(v.src)) + '" controls autoplay playsinline></video>';
     if (v.tipo === "mp4" && v.src) return '<video src="' + esc(asset("video/" + v.src)) + '" controls autoplay playsinline></video>';
     return '<div class="player__empty"><i></i><span class="mono">' + esc(t("player.empty")) + '</span></div>';
   }
@@ -456,7 +465,9 @@
     if (!player) return;
     var frame = player.querySelector(".player__frame");
     frame.classList.toggle("is-vertical", !!p.vertical);
+    sueltaHls(frame);
     frame.innerHTML = embed(p);
+    montaHls(frame);
     player.querySelector("[data-p-title]").textContent = L(p.titulo);
     player.querySelector("[data-p-client]").textContent = L(p.cliente);
     player.querySelector("[data-p-text]").textContent = L(p.texto);
@@ -476,6 +487,7 @@
   function closePlayer() {
     if (!player || !current) return;
     player.classList.remove("is-open");
+    sueltaHls(player.querySelector(".player__frame"));
     player.querySelector(".player__frame").innerHTML = "";
     document.body.style.overflow = "";
     var card = document.getElementById(current.id);

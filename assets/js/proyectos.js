@@ -13,7 +13,6 @@
      vertical:  false,                   // true para piezas 9:16 (reels)
      destacado: true,                    // aparece en el inicio
      video:     { tipo:"vimeo",   id:"123456789" }  // vimeo.com/123456789
-             o  { tipo:"wistia",  id:"rb4k1pfw4l" }   // lumahouse.wistia.com/medias/rb4k1pfw4l
              o  { tipo:"youtube", id:"dQw4w9WgXcQ" }
              o  { tipo:"mp4",     src:"pieza.mp4" }          // archivo en assets/video/
    }
@@ -43,7 +42,7 @@ window.LUMA_PROYECTOS = [
       en: "Aftermovie, reels and photography of the annual tournament — including the hole in one, on camera."
     },
     poster: "hacienda-cantalagua.jpg", vertical: false, destacado: true,
-    video: { tipo: "wistia", id: "rb4k1pfw4l" }
+    video: { tipo: "hls", src: "" }
   },
   {
     id: "copa-zibata",
@@ -55,7 +54,7 @@ window.LUMA_PROYECTOS = [
       en: "Full tournament coverage: aftermovie, reels and photography."
     },
     poster: "copa-zibata.jpg", vertical: false, destacado: false,
-    video: { tipo: "wistia", id: "4gnpqr94se" }
+    video: { tipo: "hls", src: "" }
   },
   {
     id: "torneo-hormann",
@@ -67,7 +66,7 @@ window.LUMA_PROYECTOS = [
       en: "Hormann Mexico's annual golf tournament: aftermovie, reels and photography for the brand and its guests."
     },
     poster: "torneo-hormann.jpg", vertical: false, destacado: false,
-    video: { tipo: "wistia", id: "b3g24fy9vv" }
+    video: { tipo: "hls", src: "" }
   },
   {
     id: "torneo-maria-goretti",
@@ -92,7 +91,7 @@ window.LUMA_PROYECTOS = [
       en: "Swing, course, restaurant, wine cellar and terrace. Quiet luxury, aspirational pace."
     },
     poster: "zirandaro-lifestyle.jpg", vertical: false, destacado: true,
-    video: { tipo: "wistia", id: "561dqy8can" }
+    video: { tipo: "hls", src: "" }
   },
   {
     id: "maderas-golf-club",
@@ -104,7 +103,7 @@ window.LUMA_PROYECTOS = [
       en: "A vertical piece for Maderas Golf Club, featuring golfer Debbie Llamas."
     },
     poster: "maderas-golf-club.jpg", vertical: true, laterales: true, destacado: false,   // laterales: en escritorio va en 16:9 con el mismo video borroso a los lados
-    video: { tipo: "wistia", id: "" }
+    video: { tipo: "hls", src: "" }
   },
   {
     id: "el-bosque-country-club",
@@ -116,7 +115,7 @@ window.LUMA_PROYECTOS = [
       en: "A cinematic walk through the course: fairways, lakes and natural light."
     },
     poster: "el-bosque-country-club.jpg", vertical: false, destacado: true,
-    video: { tipo: "wistia", id: "" }
+    video: { tipo: "hls", src: "" }
   },
   {
     id: "san-gil",
@@ -128,7 +127,7 @@ window.LUMA_PROYECTOS = [
       en: "A series of vertical commercials for the club: golf, pool, tennis and padel, classes and dining."
     },
     poster: "", vertical: true, destacado: false,
-    video: { tipo: "wistia", id: "" }
+    video: { tipo: "hls", src: "" }
   },
   {
     id: "documental-mariano",
